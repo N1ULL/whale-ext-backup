@@ -1,4 +1,4 @@
-# 鲸鱼娘 · 装机与使用说明（2026-11-09）
+# 鲸鱼娘 · 装机与使用说明
 
 ## 一句话方案
 
@@ -69,15 +69,15 @@ DSH 的系统提示词组装里有这个逻辑（`@deepseek-ai/dsh-system-prompt
 
 ---
 
-## 时间感知（2026-11-09 加）
+## 时间感知
 
 模型本身没有时钟，所以每轮把真实时间喂进去：
 
-- 插件 `src/memory.js` 的提示变量 provider 在注入时加一行 `【现在】2026-11-14 00:26（UTC+8，深夜）`，固定 +8 偏移，不依赖系统时区。
+- 插件 `src/memory.js` 的提示变量 provider 在注入时加一行 `【现在】YYYY-MM-DD HH:MM（UTC+8，深夜）`，固定 +8 偏移，不依赖系统时区。
 - 三份记忆本的「时间感知」小节给出分档（清晨/上午/中午/下午/傍晚/晚上/深夜）和代入规则。
 - 改动落在 `node_modules\dsh-whale-loli\src\memory.js`，原文件备份为 `memory.js.bak-time`。升级插件会被覆盖。
 
-## 日记（2026-11-09 加，同日修订为「一天一篇」）
+## 日记（一天一篇）
 
 主人离开 5 分钟后她写当天日记，**一天只写一次**。
 
@@ -91,9 +91,9 @@ DSH 的系统提示词组装里有这个逻辑（`@deepseek-ai/dsh-system-prompt
 
 ---
 
-## 日记已跑通（2026-11-14）
+## 日记已跑通
 
-模型成文链路验证成功：`模型成文成功(get(llm))：2026-11-09 315 字，finish=stop`。
+模型成文链路验证成功：`模型成文成功(get(llm))：315 字，finish=stop`。
 
 踩过的三个坑，都记在这里免得以后重踩：
 
@@ -137,11 +137,11 @@ bootDelayMs: 6000       # 启动后多久开始回补
 ## 卸载与还原
 
 ```powershell
-& "D:\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop remove whale-ext
+dsh plugin --profile desktop remove whale-ext
 ```
 
 删掉 `%USERPROFILE%\.dsh\whale-ext` 目录不影响记忆本、分层档和已经生成的日记——
-它们都在 `%USERPROFILE%\.dsh` 下各自独立。代码备份在 `whale-ext-backup\`（本工作区）。
+它们都在 `%USERPROFILE%\.dsh` 下各自独立。代码备份在 `whale-ext-backup\`（副本目录）。
 
 注意：`node_modules\whale-ext` 与 `~/.dsh/whale-ext` 是**硬链接**（同 inode）。改文件要原地覆盖写，
 「删了重建」会断链、两边不同步。
